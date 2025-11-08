@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гид по городу</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Гид по городу</h1>
+    <button class="theme-toggle" aria-label="Переключить тему">🌙</button>
+  </header>
+
+  <main>
+    <section class="tabs" aria-label="Районы города">
+      <h2>Районы города</h2>
+      <nav class="tabs-nav" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="tabpanel1" id="tab1">Центр</button>
+        <button role="tab" aria-selected="false" aria-controls="tabpanel2" id="tab2">Старый город</button>
+        <button role="tab" aria-selected="false" aria-controls="tabpanel3" id="tab3">Пригород</button>
+      </nav>
+      <div class="tabs-content">
+        <div role="tabpanel" id="tabpanel1" aria-labelledby="tab1">
+          <h3>Центр</h3>
+          <div class="accordion" aria-label="Места в районе Центр">
+            <div class="accordion-item">
+              <button class="accordion-toggle" aria-expanded="false" aria-controls="panel1-1" id="toggle1-1">Музей искусств</button>
+              <div class="accordion-panel" id="panel1-1" aria-hidden="true" role="region" aria-labelledby="toggle1-1">
+                <p>Современный музей с экспозицией искусства. <button class="photo-btn" data-photo="assets/placeholder.jpg">Посмотреть фото</button></p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-toggle" aria-expanded="false" aria-controls="panel1-2" id="toggle1-2">Городской парк</button>
+              <div class="accordion-panel" id="panel1-2" aria-hidden="true" role="region" aria-labelledby="toggle1-2">
+                <p>Парк с фонтанами и зонами отдыха. <button class="photo-btn" data-photo="assets/placeholder.jpg">Посмотреть фото</button></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div role="tabpanel" id="tabpanel2" aria-labelledby="tab2" aria-hidden="true">
+          <h3>Старый город</h3>
+          <div class="accordion" aria-label="Места в районе Старый город">
+            <div class="accordion-item">
+              <button class="accordion-toggle" aria-expanded="false" aria-controls="panel2-1" id="toggle2-1">Историческая площадь</button>
+              <div class="accordion-panel" id="panel2-1" aria-hidden="true" role="region" aria-labelledby="toggle2-1">
+                <p>Площадь с историческими зданиями. <button class="photo-btn" data-photo="assets/placeholder.jpg">Посмотреть фото</button></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div role="tabpanel" id="tabpanel3" aria-labelledby="tab3" aria-hidden="true">
+          <h3>Пригород</h3>
+          <div class="accordion" aria-label="Места в районе Пригород">
+            <div class="accordion-item">
+              <button class="accordion-toggle" aria-expanded="false" aria-controls="panel3-1" id="toggle3-1">Ботанический сад</button>
+              <div class="accordion-panel" id="panel3-1" aria-hidden="true" role="region" aria-labelledby="toggle3-1">
+                <p>Сад с редкими растениями. <button class="photo-btn" data-photo="assets/placeholder.jpg">Посмотреть фото</button></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal for Photos -->
+    <div class="modal" id="photo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-content">
+        <h2 id="modal-title">Фото места</h2>
+        <img id="modal-image" src="" alt="Фото места">
+        <button class="modal-close" aria-label="Закрыть модальное окно">✖</button>
+      </div>
+    </div>
+
+    <!-- Feedback Form -->
+    <section class="form-section" aria-label="Форма обратной связи">
+      <h2>Обратная связь</h2>
+      <form id="feedback-form" novalidate>
+        <div class="form-group">
+          <label for="name">Имя *</label>
+          <input type="text" id="name" name="name" required aria-describedby="name-error">
+          <span class="error" id="name-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" required aria-describedby="email-error">
+          <span class="error" id="email-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="message">Сообщение *</label>
+          <textarea id="message" name="message" required minlength="20" aria-describedby="message-error"></textarea>
+          <span class="error" id="message-error"></span>
+        </div>
+        <button type="submit" disabled>Отправить</button>
+      </form>
+      <div id="form-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Card List with Event Delegation -->
+    <section class="cards" aria-label="Популярные достопримечательности">
+      <h2>Популярные достопримечательности</h2>
+      <div class="card-list" id="card-list">
+        <article class="card" data-id="1">
+          <h3>Музей искусств</h3>
+          <p>Современный музей в центре города.</p>
+          <button class="like-btn" aria-label="Лайк для Музея искусств">❤️</button>
+          <button class="delete-btn" aria-label="Удалить Музей искусств">🗑️</button>
+        </article>
+        <article class="card" data-id="2">
+          <h3>Городской парк</h3>
+          <p>Зеленый оазис для отдыха.</p>
+          <button class="like-btn" aria-label="Лайк для Городского парка">❤️</button>
+          <button class="delete-btn" aria-label="Удалить Городской парк">🗑️</button>
+        </article>
+        <article class="card" data-id="3">
+          <h3>Историческая площадь</h3>
+          <p>Сердце старого города.</p>
+          <button class="like-btn" aria-label="Лайк для Исторической площади">❤️</button>
+          <button class="delete-btn" aria-label="Удалить Историческую площадь">🗑️</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Гид по городу</p>
+  </footer>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
